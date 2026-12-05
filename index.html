@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- index.html -->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặt sân cầu lông thông minh | BatmintonTL</title>
+  <meta name="description" content="BatmintonTL – xem lịch sân trống theo ngày, đặt sân cầu lông, thanh toán và quản lý lịch đặt trực tuyến.">
+  <meta name="theme-color" content="#166534">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23166534'/%3E%3Cpath d='M16 6v12M11 8l2.5 10M21 8l-2.5 10M8 11l4.5 7M24 11l-4.5 7' stroke='white' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='16' cy='24' r='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="home" data-root="">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng, tới nội dung chính</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div>
+          <h1 id="hero-title">Đặt sân cầu lông thông minh</h1>
+          <p class="hero__lead">Xem ngay giờ nào còn trống, chọn khung giờ, thanh toán trong vài bước. Không còn gọi điện, không còn trùng lịch.</p>
+          <div class="hero__cta">
+            <a class="btn btn--light btn--lg" href="#lich-san">Xem lịch sân</a>
+            <a class="btn btn--on-dark btn--lg" href="#tim-nhanh">Tìm nhanh sân trống</a>
+          </div>
+        </div>
+        <ul class="hero__stats" aria-label="Thông tin cơ sở">
+          <li class="hero__stat"><strong>6 sân</strong><span>4 sân thường · 2 sân VIP</span></li>
+          <li class="hero__stat"><strong>05:00 – 23:00</strong><span>Mở cửa mỗi ngày</span></li>
+          <li class="hero__stat"><strong>Từ 60.000 ₫</strong><span>mỗi giờ</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="tim-nhanh" aria-labelledby="search-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="search-title">Tìm nhanh sân trống</h2>
+          <p>Nhập ngày, số giờ và khoảng thời gian mong muốn — hệ thống liệt kê các lựa chọn còn trống từ rẻ đến đắt.</p>
+        </div>
+        <form id="search-form" class="card search-form" novalidate>
+          <div class="field"><label for="s-date">Ngày chơi</label><select id="s-date" name="date" required></select></div>
+          <div class="field"><label for="s-duration">Số giờ muốn chơi</label><select id="s-duration" name="duration"></select></div>
+          <div class="field"><label for="s-from">Từ giờ</label><select id="s-from" name="from"></select></div>
+          <div class="field"><label for="s-to">Đến giờ</label><select id="s-to" name="to"></select></div>
+          <div class="field">
+            <label for="s-type">Loại sân</label>
+            <select id="s-type" name="type">
+              <option value="any">Tất cả</option>
+              <option value="standard">Sân thường</option>
+              <option value="vip">Sân VIP</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg">Tìm sân trống</button>
+        </form>
+        <div id="search-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="lich-san" aria-labelledby="schedule-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="schedule-title">Lịch sân theo ngày</h2>
+          <p>Cột là sân, hàng là khung giờ 60 phút. Bấm ô trống để chọn — chọn tối đa 3 khung liên tiếp trên cùng một sân.</p>
+        </div>
+
+        <div class="date-nav">
+          <button type="button" class="icon-btn" id="date-prev" aria-label="Ngày trước">‹</button>
+          <div class="day-strip" id="day-strip" role="group" aria-label="Chọn ngày xem lịch"></div>
+          <button type="button" class="icon-btn" id="date-next" aria-label="Ngày sau">›</button>
+        </div>
+        <div class="date-bar">
+          <button type="button" class="btn btn--ghost btn--sm" id="date-today">Hôm nay</button>
+          <p class="date-bar__label" id="date-label" aria-live="polite"></p>
+        </div>
+
+        <ul class="legend" aria-label="Chú thích màu">
+          <li><span class="legend__swatch legend__swatch--free"></span>Trống</li>
+          <li><span class="legend__swatch legend__swatch--booked"></span>Đã đặt</li>
+          <li><span class="legend__swatch legend__swatch--selected"></span>Đang chọn</li>
+          <li><span class="legend__swatch legend__swatch--past"></span>Đã qua giờ</li>
+          <li><span class="legend__swatch legend__swatch--maintenance"></span>Sân bảo trì</li>
+          <li><span class="legend__swatch legend__swatch--own"></span>Đơn của bạn</li>
+          <li><span class="legend__offpeak">Giờ vắng – giá tốt</span> = khung giá thấp nhất trong ngày</li>
+        </ul>
+
+        <div class="schedule-scroll" id="schedule" tabindex="0" role="region" aria-label="Lịch sân — cuộn ngang để xem đủ các sân"></div>
+        <div id="suggestions" aria-live="polite"></div>
+        <div id="booking-bar" class="booking-bar booking-bar--empty"></div>
+      </div>
+    </section>
+
+    <section class="section" id="bang-gia" aria-labelledby="price-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="price-title">Bảng giá</h2>
+          <p>Giá thuê sân theo giờ (₫/giờ).</p>
+        </div>
+        <div id="price-table"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="toast-root" class="toast-region" aria-live="polite"></div>
+  <noscript><p style="padding:16px;text-align:center">Trang web cần bật JavaScript để hoạt động.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

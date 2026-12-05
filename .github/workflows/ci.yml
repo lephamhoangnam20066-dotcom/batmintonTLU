@@ -1,0 +1,30 @@
+name: CI
+
+# Chạy bộ unit test (node:test) mỗi khi có commit được đẩy lên hoặc có pull request.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # Dự án không có phụ thuộc ngoài (chỉ dùng module có sẵn của Node) nên không cần `npm install`.
+      - name: Chạy unit test
+        run: npm test

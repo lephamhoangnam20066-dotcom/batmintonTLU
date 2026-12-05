@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- admin/bookings.html -->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đơn đặt | BatmintonTL</title>
+  <meta name="description" content="Quản lý đơn đặt sân: xác nhận thanh toán, check-in, hủy.">
+  <meta name="theme-color" content="#166534">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23166534'/%3E%3Cpath d='M16 6v12M11 8l2.5 10M21 8l-2.5 10M8 11l4.5 7M24 11l-4.5 7' stroke='white' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='16' cy='24' r='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="admin-bookings" data-root="../">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng, tới nội dung chính</a>
+  <header id="site-header" class="site-header"></header>
+  <nav id="admin-tabs" class="admin-tabs" aria-label="Điều hướng quản trị"></nav>
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <h1>Đơn đặt</h1>
+        <p id="filter-hint"></p>
+      </div>
+      <form class="card filters" id="booking-filters" style="margin-top:16px" novalidate>
+        <div class="field">
+          <label for="f-date">Ngày chơi</label>
+          <input type="text" id="f-date" name="date" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" autocomplete="off" aria-describedby="f-date-error">
+          <span class="field__error" id="f-date-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="f-status">Trạng thái</label>
+          <select id="f-status" name="status"></select>
+        </div>
+        <div class="field field--wide">
+          <label for="f-query">Tìm theo mã đơn hoặc số điện thoại</label>
+          <input type="search" id="f-query" name="query" placeholder="Ví dụ: BTL-20261207-0003 hoặc 0912345678" autocomplete="off">
+        </div>
+        <div class="field"><button type="button" class="btn btn--ghost" id="f-today">Hôm nay</button></div>
+      </form>
+      <div class="summary-pills" id="booking-summary" aria-live="polite"></div>
+      <div id="booking-table"></div>
+    </div>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="toast-root" class="toast-region" aria-live="polite"></div>
+  <noscript><p style="padding:16px;text-align:center">Trang web cần bật JavaScript để hoạt động.</p></noscript>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

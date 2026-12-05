@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- admin/courts.html -->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý sân | BatmintonTL</title>
+  <meta name="description" content="Thêm, sửa, xóa sân và chuyển trạng thái hoạt động hoặc bảo trì.">
+  <meta name="theme-color" content="#166534">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23166534'/%3E%3Cpath d='M16 6v12M11 8l2.5 10M21 8l-2.5 10M8 11l4.5 7M24 11l-4.5 7' stroke='white' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='16' cy='24' r='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="admin-courts" data-root="../">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng, tới nội dung chính</a>
+  <header id="site-header" class="site-header"></header>
+  <nav id="admin-tabs" class="admin-tabs" aria-label="Điều hướng quản trị"></nav>
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <h1>Quản lý sân</h1>
+        <p>Sân đang bảo trì sẽ không cho khách đặt.</p>
+      </div>
+      <div class="toolbar" style="margin-top:16px">
+        <span class="toolbar__spacer"></span>
+        <button type="button" class="btn btn--primary" id="add-court">+ Thêm sân</button>
+      </div>
+      <div id="court-table"></div>
+    </div>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="toast-root" class="toast-region" aria-live="polite"></div>
+  <noscript><p style="padding:16px;text-align:center">Trang web cần bật JavaScript để hoạt động.</p></noscript>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>
